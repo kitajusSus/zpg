@@ -1,6 +1,7 @@
 const std = @import("std");
 const print = std.debug.print;
 const pg = @import("postgres/postgres.zig");
+const ui = @import("ui/ui.zig");
 
 const c = @cImport({
     @cInclude("libpq-fe.h");
