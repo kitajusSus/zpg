@@ -3,31 +3,10 @@ const print = std.debug.print;
 const c = @cImport({
     @cInclude("libpq-fe.h");
 });
-/// This structure holds the necessary information to
-/// establish a connection to a PostgreSQL database,
-/// including the host, port, database name, user, and password.
-///
-/// Later on i plan to somehow make it reading from .env or something like that
-///
-/// Default values
-/// ```zig
-/// DbConfig = .{
-///     .host = "localhost",
-///     .port = 5432,
-///     .dbname = "mydb",
-///     .user = "admin",
-///     .password = "admin01" }
-///     ```
-pub const DbConfig = struct {
-    host: []const u8,
-    port: u16,
-    dbname: []const u8,
-    user: []const u8,
-    password: []const u8,
-};
+const db = @import("db/database_config.zig");
 
 /// Connection to PostgreSQL
-pub fn openPostgreSQL(allocator: std.mem.Allocator, config: DbConfig) !void {
+pub fn openPostgreSQL(allocator: std.mem.Allocator, config: db.DbConfig) !void {
     print("Starting Login for DB: {s} on host: {s}\n", .{ config.dbname, config.host });
     // checking if the config is valid
     const temp_conninfo = try std.fmt.allocPrint(
@@ -37,7 +16,7 @@ pub fn openPostgreSQL(allocator: std.mem.Allocator, config: DbConfig) !void {
     );
     defer allocator.free(temp_conninfo);
 
-    const conninfo = try allocator.dupeZ(u8, temp_conninfo);
+    const conninfo = try allocator.dupeSentinel(u8, temp_conninfo, 0);
     defer allocator.free(conninfo);
 
     const conn = c.PQconnectdb(conninfo);
@@ -87,4 +66,8 @@ pub fn openPostgreSQL(allocator: std.mem.Allocator, config: DbConfig) !void {
             return error.StreamingError;
         }
     }
+}
+
+pub fn Read() []const u8 {
+    print("Funkcja testowa\n", .{});
 }
