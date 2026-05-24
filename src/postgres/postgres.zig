@@ -3,7 +3,7 @@ const print = std.debug.print;
 const c = @cImport({
     @cInclude("libpq-fe.h");
 });
-const db = @import("db/database_config.zig");
+const db = @import("db/database.zig");
 
 /// Connection to PostgreSQL
 pub fn openPostgreSQL(allocator: std.mem.Allocator, config: db.DbConfig) !void {
@@ -47,7 +47,7 @@ pub fn openPostgreSQL(allocator: std.mem.Allocator, config: db.DbConfig) !void {
         const res = c.PQgetResult(conn);
         if (res == null) break;
         // Makes sure that the memory is properly released
-        defer c.PQclear(res);
+        // defer c.PQclear(res);
 
         const status = c.PQresultStatus(res);
 

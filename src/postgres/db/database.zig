@@ -20,3 +20,17 @@ pub const DbConfig = struct {
     user: []const u8,
     password: []const u8,
 };
+
+pub const Cell = struct {
+    bytes: []const u8,
+    // is_null: bool, albo typ: enum { string, int, boolean }
+};
+
+pub const Row = struct {
+    cells: []Cell,
+};
+
+pub const TableData = struct {
+    columns: [][]const u8,
+    rows: []Row,
+};

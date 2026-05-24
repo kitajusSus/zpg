@@ -9,6 +9,7 @@ pub fn main() !void {
     defer _ = gpa.deinit();
     const allocator = gpa.allocator();
 
+    print("Using allocator: {}\n", .{allocator});
     const db_config = db.DbConfig{
         .host = "localhost",
         .port = 5432,
@@ -18,4 +19,6 @@ pub fn main() !void {
     };
 
     try pg.openPostgreSQL(allocator, db_config);
+
+    print("Using allocator: {}\n", .{allocator});
 }
