@@ -1,7 +1,7 @@
 const std = @import("std");
 const print = std.debug.print;
 const pg = @import("postgres/postgres.zig");
-const db = @import("postgres/db/database_config.zig");
+const db = @import("postgres/db/database.zig");
 
 pub fn main() !void {
     print("zpg ===\n", .{});
@@ -9,7 +9,6 @@ pub fn main() !void {
     defer _ = gpa.deinit();
     const allocator = gpa.allocator();
 
-    print("Using allocator: {}\n", .{allocator});
     const db_config = db.DbConfig{
         .host = "localhost",
         .port = 5432,
