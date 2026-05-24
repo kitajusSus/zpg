@@ -1,4 +1,10 @@
 
+```zig 
+zig build
+zig build run
+
+```
+
 
 
 
